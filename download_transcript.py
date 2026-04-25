@@ -57,7 +57,10 @@ def download_transcript(video_url):
         for entry in transcript_data:
             formatted_transcript += f"{entry.text} "
 
-        output_filename = f"{video_id}_transcript.txt"
+        output_dir = "transcripts"
+        os.makedirs(output_dir, exist_ok=True)
+        output_filename = os.path.join(output_dir, f"{video_id}_transcript.txt")
+        
         with open(output_filename, "w", encoding="utf-8") as f:
             f.write(formatted_transcript)
         
