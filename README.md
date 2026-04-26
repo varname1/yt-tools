@@ -14,9 +14,9 @@ This tool downloads the transcript of a YouTube video, prioritizing manually pro
     source .venv/bin/activate
     ```
 
-3.  **Install the required Python library**:
+3.  **Install the required Python libraries**:
     ```bash
-    pip install youtube-transcript-api
+    pip install -r requirements.txt
     ```
 
 ## Usage
@@ -26,15 +26,22 @@ This tool downloads the transcript of a YouTube video, prioritizing manually pro
     chmod +x download_transcript.py
     ```
 
-2.  **Run the script** with the YouTube video URL as an argument:
+2.  **Run the script** with a YouTube video URL or playlist URL as an argument:
     ```bash
-    ./download_transcript.py "YOUR_YOUTUBE_VIDEO_URL"
+    ./download_transcript.py "YOUR_YOUTUBE_URL"
     ```
-    Replace `"YOUR_YOUTUBE_VIDEO_URL"` with the actual URL of the YouTube video or live stream you want to download the transcript from. The script supports standard video URLs (e.g., `youtube.com/watch?v=...`), shortened URLs (e.g., `youtu.be/...`), and live stream URLs (e.g., `youtube.com/live/...`).
+    Replace `"YOUR_YOUTUBE_URL"` with the actual URL of the YouTube video, live stream, or playlist you want to download transcripts from. The script supports:
+    *   **Standard video URLs**: (e.g., `youtube.com/watch?v=...`)
+    *   **Shortened video URLs**: (e.g., `youtu.be/...`)
+    *   **Live stream URLs**: (e.g., `youtube.com/live/...`)
+    *   **Playlist URLs**: (e.g., `youtube.com/playlist?list=...`)
 
 ## Output
 
-The transcript will be saved in a text file named `[VIDEO_ID]_transcript.txt` (e.g., `dQw4w9WgXcQ_transcript.txt`) in the same directory where you run the script.
+Transcripts are saved in the `transcripts/` directory.
+
+*   **For single video URLs**: The transcript will be saved directly into `transcripts/` as `[VIDEO_ID]_transcript.txt` (e.g., `transcripts/dQw4w9WgXcQ_transcript.txt`).
+*   **For playlist URLs**: A new subdirectory will be created within `transcripts/` named after the playlist (e.g., `transcripts/My Awesome Playlist/`). Each video's transcript within that playlist will then be saved inside this dedicated folder as `[VIDEO_ID]_transcript.txt`.
 
 ## Examples
 
@@ -44,7 +51,7 @@ The transcript will be saved in a text file named `[VIDEO_ID]_transcript.txt` (e
 
 # YouTube live stream
 ./download_transcript.py "https://www.youtube.com/live/your_live_stream_id"
-```
-This will create a file named `dQw4w9WgXcQ_transcript.txt` (for the standard video) or `your_live_stream_id_transcript.txt` (for the live stream) containing the transcript of the respective video.
 
-If no transcript (manual or auto-generated) is found, a warning message will be displayed, and no file will be created. Error messages will also be shown for unavailable videos or disabled transcripts.
+# YouTube playlist
+./download_transcript.py "https://www.youtube.com/playlist?list=PLa-ohdLO29_Y2FeT24w-c9nA_AH84MIpp"
+```
